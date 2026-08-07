@@ -1,0 +1,17 @@
+# Downloaded papers -- copyrighted, and reproducible from refs.txt
+ref_pdfs/
+*.pdf
+
+# Your own reference lists (they reveal what you are working on)
+refs.txt
+!refs.example.txt
+
+# Run artifacts
+_run_report.csv
+_manual_grab.md
+citation_check_worksheet.md
+
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

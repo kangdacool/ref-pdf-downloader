@@ -1,0 +1,11 @@
+# One reference per line: a PubMed ID (PMID) or a DOI.
+# Optional "| Name" sets the filename (otherwise one is derived from the record).
+# Lines starting with # are ignored.
+#
+# Copy this to refs.txt and replace with your own. refs.txt is gitignored --
+# a reference list tends to give away what you are working on.
+
+25910392                          | HoltLunstad2015
+10.1016/j.envres.2017.06.028      | Markevych2017
+10.1177/0164027504268574          | Hughes2004
+10.1111/j.1467-9868.2008.00700.x  | Rue2009
