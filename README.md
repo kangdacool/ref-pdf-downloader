@@ -44,12 +44,25 @@ You need your own legitimate access. The tool does not create access you do not 
 
 ## Setup
 
+macOS/Linux (bash/zsh):
 ```bash
-export UNPAYWALL_EMAIL=you@university.edu      # Windows: set UNPAYWALL_EMAIL=...
+export UNPAYWALL_EMAIL=you@university.edu
+```
+
+Windows (PowerShell — the default terminal in Windows Terminal/VS Code):
+```powershell
+$env:UNPAYWALL_EMAIL = "you@university.edu"
+```
+
+Windows (cmd.exe):
+```
+set UNPAYWALL_EMAIL=you@university.edu
 ```
 
 Unpaywall and OpenAlex ask for a contact address so they can reach you if a script misbehaves.
-There is no default; the tool exits until you set your own.
+There is no default; the tool exits until you set your own. The env var only lasts for that
+terminal session — set it again next time, or add it to your shell profile / Windows user
+environment variables if you don't want to repeat it.
 
 ## Use
 
@@ -61,7 +74,7 @@ Write a `refs.txt` — one PubMed ID or DOI per line, with an optional name for 
 10.1177/0164027504268574            | Hughes2004
 ```
 
-Then:
+Then (same command on bash, PowerShell, or cmd.exe — this part isn't shell-specific):
 
 ```bash
 python ref.py refs.txt
@@ -95,6 +108,24 @@ Three separate things can swallow the click that finally saves a PDF: the cookie
 pages?" bubble (both browser UI, invisible to automation — both disabled via profile
 preferences). All three land on top of the page, which is where publishers put the download
 button.
+
+## Using this with an AI coding agent (Claude Code, Cursor, etc.)
+
+There's nothing special to install — every command above is a plain CLI call, so an agent that
+can run shell commands can drive this directly. A typical way to use it:
+
+1. Point the agent at this repo (or clone it into your project) and ask it to build `refs.txt`
+   from your manuscript's reference list.
+2. Ask it to set `UNPAYWALL_EMAIL` (see Setup above — PowerShell and cmd.exe need different
+   syntax from bash, an agent running on Windows should already know which one it's in) and run
+   `python ref.py refs.txt`.
+3. When the console output or `_run_report.csv` shows references still missing, ask the agent to
+   check `_manual_grab.md` and tell you what to click — the human-check step described above
+   genuinely needs a person; no agent can do that part.
+
+If your agent supports reusable skill/prompt files (Claude Code's Skills, for example), you can
+turn this README into one directly — the "What it does" section near the top is close to a
+ready-made system prompt, and the "The other tools" table is the tool inventory.
 
 ## Known limits
 
