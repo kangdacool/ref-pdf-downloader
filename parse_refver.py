@@ -16,8 +16,8 @@ Importable: refs_from_refver(path) -> list[(id, slug)].
 import re, sys
 
 # Permissive across the several REFERENCE_VERIFICATION.md styles seen in the wild:
-#   **PMID:** 19327033 | **DOI:** 10.1146/...       (gohai)
-#   | PMID 23516617 / 10.1371/journal.pone.0059260 |  (oral_new table)
+#   **PMID:** 19327033 | **DOI:** 10.1146/...       (bold-label style)
+#   | PMID 23516617 / 10.1371/journal.pone.0059260 |  (table style)
 #   - **PMID/DOI**: PMID: 32122215; DOI: 10.1177/...  (FTU worksheet)
 #   | PMID: 20161705 |                                 (retire_dem table)
 # search() (not findall) takes the FIRST PMID on a line -- correct when a note
